@@ -1,0 +1,24 @@
+best_count: 4
+finalists: 16
+# Ties that include a top seed are highlighted
+top_seeds: 4
+top_points: 100
+
+# Gets the Series organizer badge. Short name as in the standings
+creator: Harlan A.
+
+# Leave empty until confirmed. Date as YYYY-MM-DD
+final_date:
+final_venue:
+
+site_url: https://queenspinballseries.github.io
+
+# Leave links empty until known
+email: queenspinballseries@gmail.com
+matchplay_series:
+matchplay_finals:
+
+# Full name. Set only from a confirmed winner, never from the standings
+winner:
+# IFPA page of the finals
+event:

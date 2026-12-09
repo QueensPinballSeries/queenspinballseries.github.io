@@ -1,0 +1,229 @@
+{%- assign cfg = site.data.site -%}
+{%- assign year = page.year | default: site.current_year -%}
+{%- assign series = site.data[year].series -%}
+{%- assign venmo = series.venmo | default: cfg.venmo -%}
+{%- assign site_url = series.site_url | default: site.url -%}
+{%- assign stops = site.data[year].stops -%}
+{%- assign words = "zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve" | split: "," -%}
+{%- assign count_word = words[stops.size] | capitalize -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cfg.title }} {{ year }}</title>
+<meta name="description" content="{{ count_word }} pinball tournaments across {{ cfg.place }} in {{ year }}. Your best {{ series.best_count }} results count, and the Top {{ series.finalists }} play the finals at the end of the year.">
+<meta property="og:title" content="{{ cfg.title }} {{ year }}">
+<meta property="og:description" content="{{ count_word }} pinball tournaments across {{ cfg.place }} in {{ year }}. Your best {{ series.best_count }} results count, and the Top {{ series.finalists }} play the finals at the end of the year.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#000;--fg:#fff;--muted:#a6a6a6;--rule:#3b3b3b;--yellow:{{ cfg.accent | default: '#fccc0a' }};--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{font-size:17px;line-height:1.5}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,h2,h3{line-height:1.1;text-wrap:balance}
+a{color:var(--fg)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:48px}
+@media (min-width:900px){.wrap{max-width:1040px;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start;padding:40px 24px 80px}.wrap>header,.wrap>.foot,.wrap>.final{grid-column:1/-1}}
+.b{--s:36px;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:var(--yellow);color:#000;font-weight:700;font-size:calc(var(--s)*.44);line-height:1;letter-spacing:-.03em}
+.b.two{font-size:calc(var(--s)*.36)}
+section{display:grid;gap:16px}
+section>h2{font-size:26px;font-weight:700;padding-bottom:10px;border-bottom:3px solid var(--fg)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--fg);background:none;color:var(--fg);font:700 15px var(--sans);cursor:pointer}
+.btn.pri{background:var(--yellow);border-color:var(--yellow);color:#000}
+.foot{border-top:1px solid var(--rule);padding-top:12px;margin-top:-16px;display:grid;justify-items:center;gap:0;text-align:center;font-size:15px}
+.foot nav{display:flex;align-items:center;gap:14px}
+.foot nav span{color:var(--muted)}
+.foot a{color:var(--yellow);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.foot button{background:none;border:0;padding:0;color:var(--yellow);font:700 15px var(--sans);cursor:pointer;min-height:44px}
+.foot button:hover{text-decoration:underline;text-underline-offset:4px}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot p{font-size:14px}
+dialog{border:1px solid var(--rule);border-radius:16px;background:#111;color:var(--fg);padding:26px 22px 20px;width:min(92vw,420px)}
+dialog:focus,dialog:focus-visible{outline:0}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.tip{display:grid;gap:14px;text-align:center;justify-items:center}
+.tip .k{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.tip p{font-size:19px;line-height:1.35}
+.tip .btn{text-decoration:none;justify-content:center;width:100%}
+.tip .note{font-size:14px;color:var(--muted)}
+.tip .close{border:0;color:var(--muted);font-weight:400;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<style>
+.sign{--w:min(100vw - 32px,688px);--d:calc(var(--w)/4.17);display:grid;gap:14px}
+.sign .rule{height:2px;background:var(--fg)}
+.sign .band{display:flex;flex-direction:column;gap:18px}
+.sign h1{font-size:44px;line-height:1;letter-spacing:-.01em}
+.sign .row{display:flex;align-items:center;gap:calc(var(--d)*.066)}
+.sign .row .b{--s:var(--d);font-size:calc(var(--s)*.72)}
+.sign .arrow{width:calc(var(--d)*1.325);height:calc(var(--d)*1.325);margin-left:calc(var(--d)*-.154);margin-right:calc(var(--d)*-.188);flex:none}
+.sign .lede{font-size:20px;max-width:34em}
+.sign .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:15px}
+.sign .meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:1px}
+@media (min-width:640px){
+  .sign{--d:calc(var(--w)*.54/4.17)}
+  .sign .band{flex-direction:row;align-items:center;justify-content:space-between}
+  .sign h1{font-size:calc(var(--w)*.065)}
+}
+</style>
+<header class="sign">
+  <div class="rule"></div>
+  <div class="band">
+    <h1>{{ cfg.name_lines[0] }}<br>{{ cfg.name_lines[1] }}</h1>
+    <div class="row" aria-hidden="true">{% for b in cfg.bullets %}<span class="b">{{ b }}</span>{% endfor %}<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 5 18 18M19 8.5V19H8.5"/></svg></div>
+  </div>
+  <p class="lede">{{ cfg.tagline }} {{ stops.size }} stops, best {{ series.best_count }} count, {{ series.finalists }} finalists. {{ cfg.closing }}</p>
+</header>
+
+<style>
+.steps{list-style:none;padding:0;display:grid;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--fg);font-weight:700}
+.steps h3{font-size:19px;margin-bottom:2px}
+</style>
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <ol class="steps">
+    <li><div><h3>Play any stop</h3><p>Each stop is its own IFPA-sanctioned tournament at a {{ cfg.place }} venue. Play as many as you like.</p></div></li>
+    <li><div><h3>Earn series points</h3><p>Each finish earns points: {{ series.top_points }} for 1st, {{ series.top_points | minus: 1 }} for 2nd, {{ series.top_points | minus: 2 }} for 3rd, and so on.</p></div></li>
+    <li><div><h3>Your best {{ series.best_count }} count</h3><p>Your series total is your best {{ series.best_count }} results.</p></div></li>
+    <li><div><h3>Top {{ series.finalists }} play the finals</h3><p>After the last stop, the Top {{ series.finalists }} in the standings are invited to {{ cfg.final_name | replace: 'The ', 'the ' }} at the end of the year.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.line{list-style:none;padding:0}
+.line li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;padding:10px 0}
+.line li::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--fg)}
+.line li:first-child::before{top:28px}
+.line li:last-child::before{bottom:calc(100% - 28px)}
+.line .b{position:relative}
+.line .where,.line .when.muted{display:flex;align-items:center;min-height:36px}
+.line .where{font-weight:700;font-size:20px}
+.line .where a{color:var(--yellow);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.line .where a:hover{color:var(--fg)}
+.line .when{display:block;color:var(--muted);font-size:16px}
+.line .when.muted{font-size:17px}
+.line .winner{display:block;margin-top:6px;color:var(--fg);font-size:16px}
+.line .winner strong{font-weight:700}
+</style>
+<section aria-labelledby="sched-h">
+  <h2 id="sched-h">{{ year }} schedule</h2>
+  <p class="muted">Dates and venues are added as each stop is confirmed.</p>
+  <ol class="line">
+    {% for s in stops %}
+    <li><span class="b{% if s.num > 9 %} two{% endif %}" aria-hidden="true">{{ s.num }}</span><div>{% if s.venue %}<span class="where">{% if s.event %}<a href="{{ s.event }}" target="_blank" rel="noopener">{{ s.venue }}</a>{% else %}{{ s.venue }}{% endif %}</span><span class="when">{% if s.date %}{{ s.date | date: "%a %b %-d" }}{% elsif s.month %}{{ s.month | date: "%B" }}{% endif %}</span>{% if s.winner %}<span class="winner">Winner: <strong>{{ s.winner }}</strong></span>{% endif %}{% else %}<span class="when muted">Date and venue to be announced</span>{% endif %}</div></li>
+    {% endfor %}
+  </ol>
+  {% if series.matchplay_series %}<p class="sched-link"><a href="{{ series.matchplay_series }}" target="_blank" rel="noopener">Series page on Match Play</a></p>{% endif %}
+</section>
+
+<style>
+.final{border:2px solid var(--yellow);border-radius:12px;padding:22px;display:grid;gap:12px}
+.final .kicker{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.final h2{font-size:28px;border:0;padding:0}
+.final ul{padding-left:20px;display:grid;gap:4px}
+.final .flinks{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.final a.btn{text-decoration:none}
+</style>
+<section class="final" aria-labelledby="final-h">
+  <p class="kicker">The finals · End of {{ year }}</p>
+  <h2 id="final-h">{{ cfg.final_name }} {{ year }}</h2>
+  <p>An IFPA-sanctioned, invitation-only event for the Top {{ series.finalists }} from the series standings. {% if series.final_date and series.final_venue %}{{ series.final_date | date: "%a %b %-d" }} at {{ series.final_venue }}.{% elsif series.final_date %}{{ series.final_date | date: "%a %b %-d" }}.{% else %}Date and venue to be announced.{% endif %}</p>
+  {% if series.matchplay_finals or series.event %}
+  <p class="flinks">{% if series.matchplay_finals %}<a class="btn pri" href="{{ series.matchplay_finals }}" target="_blank" rel="noopener">Match Play</a>{% endif %}{% if series.event %}<a class="btn" href="{{ series.event }}" target="_blank" rel="noopener">IFPA</a>{% endif %}</p>
+  {% endif %}
+</section>
+
+<style>
+.sched-link{margin:-6px 0 -6px;font-size:15px}
+.sched-link a{color:var(--muted)}
+.share{display:flex;flex-wrap:wrap;gap:10px}
+#shareStatus{min-height:1.5em;font-size:15px;color:var(--yellow)}
+#shareBox{width:100%;min-height:120px;background:#111;color:var(--fg);border:1px solid var(--rule);border-radius:8px;padding:10px;font:14px/1.5 var(--sans)}
+</style>
+<section aria-labelledby="contact-h">
+  <h2 id="contact-h">Contact</h2>
+  <p>Questions about the series? Email <span id="email">coming soon</span>.</p>
+</section>
+
+<section aria-labelledby="share-h">
+  <h2 id="share-h">Spread the word</h2>
+  <div class="share">
+    <button type="button" class="btn pri" id="copyLink">Copy link</button>
+    <button type="button" class="btn" id="copyBlurb">Copy a short post</button>
+  </div>
+  <p id="shareStatus" role="status" aria-live="polite"></p>
+  <textarea id="shareBox" hidden aria-label="Text to copy"></textarea>
+</section>
+
+<footer class="foot">
+  {% assign pb = "" %}{% unless page.url contains year %}{% assign pb = year | append: "/" %}{% endunless %}<nav aria-label="More pages"><a href="{{ pb }}standings/">Standings</a><span aria-hidden="true">&middot;</span><a href="{{ pb }}venues/">Venues</a>{% if cfg.show_about %}<span aria-hidden="true">&middot;</span><a href="{{ pb }}about/">About</a>{% endif %}{% if cfg.show_tip_jar %}<span aria-hidden="true">&middot;</span><button type="button" id="tipOpen">Tip jar</button>{% endif %}</nav>
+  <p class="muted">{{ cfg.title }} {{ year }}</p>
+</footer>
+
+</main>
+
+{% if cfg.show_tip_jar %}
+<dialog id="tipDialog" aria-labelledby="tipTitle" tabindex="-1">
+  <div class="tip">
+    <span class="k" id="tipTitle">Tip jar</span>
+    <p>Tips go to the {{ cfg.final_name | replace: 'The ', '' }} prize pool.</p>
+    <a class="btn pri" href="https://venmo.com/u/{{ venmo }}?txn=pay&amp;note={{ cfg.short }}+{{ year }}" target="_blank" rel="noopener">Venmo @{{ venmo }}</a>
+    <span class="note">Opens in a new tab.</span>
+    <button type="button" class="btn close" id="tipClose">Close</button>
+  </div>
+</dialog>
+{% endif %}
+
+<script>
+const SERIES = {
+  shareUrl:  "{{ site_url }}/{{ year }}/",
+  email:     {{ series.email | jsonify }},
+};
+
+
+if (SERIES.email) {
+  const a = document.createElement("a");
+  a.href = "mailto:" + SERIES.email;
+  a.textContent = SERIES.email;
+  document.getElementById("email").replaceChildren(a);
+}
+
+const blurb = () =>
+  "{{ cfg.title }} is a year of IFPA tournaments at venues around {{ cfg.place }} in {{ year }}. Details and schedule: " + SERIES.shareUrl;
+
+async function copy(text, done) {
+  const status = document.getElementById("shareStatus"), box = document.getElementById("shareBox");
+  try {
+    await navigator.clipboard.writeText(text);
+    box.hidden = true;
+    status.textContent = done;
+  } catch (e) {
+    box.hidden = false;
+    box.value = text;
+    box.focus();
+    box.select();
+    status.textContent = "Copy it from the box below.";
+  }
+}
+document.getElementById("copyLink").addEventListener("click", () => {
+  if (!SERIES.shareUrl) { document.getElementById("shareStatus").textContent = "The link isn't set yet."; return; }
+  copy(SERIES.shareUrl, "Link copied.");
+});
+document.getElementById("copyBlurb").addEventListener("click", () => copy(blurb().trim(), "Post copied."));
+{% if cfg.show_tip_jar %}const tipDialog = document.getElementById("tipDialog");
+document.getElementById("tipOpen").addEventListener("click", () => { tipDialog.showModal(); tipDialog.focus(); });
+document.getElementById("tipClose").addEventListener("click", () => tipDialog.close());
+tipDialog.addEventListener("click", e => { if (e.target === tipDialog) tipDialog.close(); });{% endif %}
+</script>
+</body>
+</html>

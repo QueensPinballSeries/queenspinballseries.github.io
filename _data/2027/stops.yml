@@ -1,0 +1,27 @@
+# date: YYYY-MM-DD for a confirmed day, month: YYYY-MM when only the month is known
+# venue must match a name in _data/venues.yml
+# organizer: short name as in the standings, such as Tommy O. Gets the Stop organizer badge
+- num: 1
+  date: 2027-01-24
+  venue: Gutter LIC
+  organizer:
+  event: https://www.ifpapinball.com/tournaments/view.php?t=124009
+  winner:
+- num: 2
+  organizer:
+- num: 3
+  organizer:
+- num: 4
+  organizer:
+- num: 5
+  organizer:
+- num: 6
+  organizer:
+- num: 7
+  organizer:
+- num: 8
+  organizer:
+- num: 9
+  organizer:
+- num: 10
+  organizer:

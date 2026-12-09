@@ -1,0 +1,98 @@
+---
+year: "2027"
+---
+{%- assign cfg = site.data.site -%}
+{%- assign year = page.year | default: site.current_year -%}
+{%- assign all_years = "" | split: "" -%}
+{%- for pair in site.data -%}{%- assign yn = pair[0] | plus: 0 -%}{%- if yn > 2000 -%}{%- assign all_years = all_years | push: pair[0] -%}{%- endif -%}{%- endfor -%}
+{%- assign all_years = all_years | sort -%}
+{%- assign multi = false -%}
+{%- if all_years.size > 1 -%}{%- assign multi = true -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venues | {{ cfg.title }} {{ year }}</title>
+<meta name="description" content="Venues hosting stops of {{ cfg.title }} in {{ year }}.">
+<style>
+:root{--bg:#000;--fg:#fff;--muted:#a6a6a6;--rule:#3b3b3b;--yellow:{{ cfg.accent | default: '#fccc0a' }};--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{font-size:17px;line-height:1.5}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,h2,h3{line-height:1.1;text-wrap:balance}
+a{color:var(--fg)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:48px}
+@media (min-width:900px){.wrap{max-width:860px;padding:40px 24px 80px}}
+.b{--s:36px;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:var(--yellow);color:#000;font-weight:700;font-size:calc(var(--s)*.44);line-height:1;letter-spacing:-.03em}
+.b.two{font-size:calc(var(--s)*.36)}
+section{display:grid;gap:16px}
+section>h2{font-size:26px;font-weight:700;padding-bottom:10px;border-bottom:3px solid var(--fg)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--fg);background:none;color:var(--fg);font:700 15px var(--sans);cursor:pointer}
+.btn.pri{background:var(--yellow);border-color:var(--yellow);color:#000}
+.foot{border-top:3px solid var(--fg);padding-top:16px;margin-top:-16px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{font-weight:700;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top a{font-weight:700;font-size:16px}
+h1{font-size:40px}
+.lede{font-size:18px;color:var(--muted)}
+.venue{display:grid;gap:6px;padding:22px 0;border-top:2px solid var(--fg)}
+.venue h3{font-size:28px;line-height:1.1}
+.venue .addr{color:var(--muted)}
+.venue .years{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.venue .closed{color:var(--muted);font-size:15px}
+.venue .site a{color:var(--yellow);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.venue .site a:hover{color:var(--fg)}
+section>div>.venue:first-child{border-top:0;padding-top:6px}
+.totop{text-align:center}.totop a{font-weight:700;font-size:16px;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}@media (min-width:900px){.totop{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="top"><a href="../">&larr; {{ cfg.title }}</a></p>
+<section>
+  <h1>Venues</h1>
+</section>
+{%- assign venues = site.data.venues | sort_natural: 'name' -%}
+{%- assign past_count = 0 -%}
+{%- for v in venues -%}
+  {%- assign yrs = "" | split: "" -%}
+  {%- for y in all_years -%}{%- for s in site.data[y].stops -%}{%- if s.venue == v.name -%}{%- unless yrs contains y -%}{%- assign yrs = yrs | push: y -%}{%- endunless -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+  {%- unless yrs contains year or yrs.size == 0 -%}{%- assign past_count = past_count | plus: 1 -%}{%- endunless -%}
+{%- endfor -%}
+{% if venues.size > 0 %}
+<section{% if multi %} aria-labelledby="now-h"{% endif %}>
+  {% if multi %}<h2 id="now-h">{{ year }}</h2>{% endif %}
+  <div>
+  {% for v in venues %}
+    {%- assign yrs = "" | split: "" -%}
+    {%- for y in all_years -%}{%- for s in site.data[y].stops -%}{%- if s.venue == v.name -%}{%- unless yrs contains y -%}{%- assign yrs = yrs | push: y -%}{%- endunless -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- if yrs contains year or yrs.size == 0 -%}{% include venue.html v=v yrs=yrs show=multi %}{%- endif -%}
+  {% endfor %}
+  </div>
+</section>
+{% else %}
+<p class="muted">No venues yet.</p>
+{% endif %}
+{% if past_count > 0 %}
+<section aria-labelledby="past-h">
+  <h2 id="past-h">Past venues</h2>
+  <div>
+  {% for v in venues %}
+    {%- assign yrs = "" | split: "" -%}
+    {%- for y in all_years -%}{%- for s in site.data[y].stops -%}{%- if s.venue == v.name -%}{%- unless yrs contains y -%}{%- assign yrs = yrs | push: y -%}{%- endunless -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- unless yrs contains year or yrs.size == 0 -%}{% include venue.html v=v yrs=yrs show=multi %}{%- endunless -%}
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+<p class="totop"><a href="#">&uarr; Back to top</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<article class="venue">
+  <h3>{{ include.v.name }}</h3>
+  <p class="addr">{{ include.v.address }}</p>
+  {% if include.show and include.yrs.size > 0 %}<p class="years">Hosted {{ include.yrs | sort | join: " · " }}</p>{% endif %}
+  {% if include.v.closed %}<p class="closed">Closed {{ include.v.closed }}</p>{% endif %}
+  {% if include.v.website %}<p class="site"><a href="{{ include.v.website }}" target="_blank" rel="noopener">Website</a></p>{% endif %}
+</article>

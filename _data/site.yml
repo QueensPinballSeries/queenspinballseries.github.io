@@ -1,0 +1,31 @@
+title: The Queens Pinball Series
+name_lines:
+  - Queens
+  - Pinball Series
+bullets:
+  - Q
+  - P
+  - S
+short: QPS
+place: Queens
+tagline: A tournament series championing competitive pinball in Queens.
+closing: Who’s the best in the borough?
+final_name: The Queens Pinball Invitational
+accent: "#fccc0a"
+
+# Tip jar and About page stay hidden until they are set to true
+show_tip_jar: false
+show_about: false
+
+# Venmo handle for the tip jar. A year's series.yml can override it
+venmo: harlan-aidalinda
+
+# Badge labels for the series creator and stop organizers
+creator_badge: Series organizer
+organizer_badge: Stop organizer
+
+# About page text. {founder} in the text becomes the name, linked if founder_link is set
+about:
+  founder: Harlan Aidalinda
+  founder_link: https://app.matchplay.events/users/26645/organized
+  text: The Queens Pinball Series was launched in 2027 by {founder} to encourage more competitive pinball in Queens.
