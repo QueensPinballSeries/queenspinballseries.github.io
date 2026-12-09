@@ -96,7 +96,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <li><div><h3>Play any stop</h3><p>Each stop is its own IFPA-sanctioned tournament at a {{ cfg.place }} venue. Play as many as you like.</p></div></li>
     <li><div><h3>Earn series points</h3><p>Each finish earns points: {{ series.top_points }} for 1st, {{ series.top_points | minus: 1 }} for 2nd, {{ series.top_points | minus: 2 }} for 3rd, and so on.</p></div></li>
     <li><div><h3>Your best {{ series.best_count }} count</h3><p>Your series total is your best {{ series.best_count }} results.</p></div></li>
-    <li><div><h3>Top {{ series.finalists }} play the finals</h3><p>After the last stop, the Top {{ series.finalists }} in the standings are invited to {{ cfg.final_name | replace: 'The ', 'the ' }} at the end of the year.</p></div></li>
+    <li><div><h3>Top {{ series.finalists }} play the finals</h3><p>After the last stop, the Top {{ series.finalists }} in the standings are invited to {{ cfg.final_name }} at the end of the year.</p></div></li>
   </ol>
 </section>
 
