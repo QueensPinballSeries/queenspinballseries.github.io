@@ -166,7 +166,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 </section>
 
 <footer class="foot">
-  {% assign pb = "" %}{% unless page.url contains year %}{% assign pb = year | append: "/" %}{% endunless %}<nav aria-label="More pages"><a href="{{ pb }}standings/">Standings</a><span aria-hidden="true">&middot;</span><a href="{{ pb }}venues/">Venues</a>{% if cfg.show_about %}<span aria-hidden="true">&middot;</span><a href="{{ pb }}about/">About</a>{% endif %}{% if cfg.show_tip_jar %}<span aria-hidden="true">&middot;</span><button type="button" id="tipOpen">Tip jar</button>{% endif %}</nav>
+  {% assign pb = "" %}{% unless page.url contains year %}{% assign pb = year | append: "/" %}{% endunless %}<nav aria-label="More pages"><a href="{{ pb }}standings/">Standings</a><span aria-hidden="true">&middot;</span><a href="{{ pb }}venues/">Venues</a>{% if series.matchplay_series %}<span aria-hidden="true">&middot;</span><a href="{{ series.matchplay_series }}" target="_blank" rel="noopener">Match Play</a>{% endif %}{% if cfg.show_about %}<span aria-hidden="true">&middot;</span><a href="{{ pb }}about/">About</a>{% endif %}{% if cfg.show_tip_jar %}<span aria-hidden="true">&middot;</span><button type="button" id="tipOpen">Tip jar</button>{% endif %}</nav>
   <p class="muted">{{ cfg.title }} {{ year }}</p>
 </footer>
 
