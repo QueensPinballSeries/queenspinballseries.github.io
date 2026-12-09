@@ -13,6 +13,7 @@ year: "2027"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Venues | {{ cfg.title }} {{ year }}</title>
 <meta name="description" content="Venues hosting stops of {{ cfg.title }} in {{ year }}.">
 <style>
@@ -50,7 +51,6 @@ h1{font-size:40px}
 .venue .site a{color:var(--yellow);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .venue .site a:hover{color:var(--fg)}
 section>div>.venue:first-child{border-top:0;padding-top:6px}
-.totop{text-align:center}.totop a{font-weight:700;font-size:16px;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}@media (min-width:900px){.totop{display:none}}
 </style>
 </head>
 <body>
@@ -92,7 +92,6 @@ section>div>.venue:first-child{border-top:0;padding-top:6px}
   </div>
 </section>
 {% endif %}
-<p class="totop"><a href="#">&uarr; Back to top</a></p>
 </main>
 </body>
 </html>

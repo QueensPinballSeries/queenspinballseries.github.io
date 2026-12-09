@@ -10,6 +10,7 @@ year: "2027"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Standings | {{ cfg.title }} {{ year }}</title>
 <meta name="description" content="Standings for {{ cfg.title }} in {{ year }}. Best {{ series.best_count }} results count and the Top {{ series.finalists }} play the finals.">
 <style>
@@ -98,7 +99,6 @@ ol.stand{margin-top:-34px}
 .champ .what{color:var(--muted)}
 .champ .what a{color:var(--yellow);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .champ .what a:hover{color:var(--fg)}
-.totop{text-align:center}.totop a{font-weight:700;font-size:16px;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -148,7 +148,6 @@ ol.stand{margin-top:-34px}
 {% assign first = stops | first %}
 <p class="muted">No standings yet.</p>
 {% endif %}
-<p class="totop"><a href="#">&uarr; Back to top</a></p>
 </main>
 </body>
 </html>

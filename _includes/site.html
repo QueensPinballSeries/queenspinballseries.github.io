@@ -11,6 +11,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>{{ cfg.title }} {{ year }}</title>
 <meta name="description" content="{{ count_word }} pinball tournaments across {{ cfg.place }} in {{ year }}. Your best {{ series.best_count }} results count, and the Top {{ series.finalists }} play the finals at the end of the year.">
 <meta property="og:title" content="{{ cfg.title }} {{ year }}">
@@ -123,7 +124,6 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <li><span class="b{% if s.num > 9 %} two{% endif %}" aria-hidden="true">{{ s.num }}</span><div>{% if s.venue %}<span class="where">{% if s.event %}<a href="{{ s.event }}" target="_blank" rel="noopener">{{ s.venue }}</a>{% else %}{{ s.venue }}{% endif %}</span><span class="when">{% if s.date %}{{ s.date | date: "%a %b %-d" }}{% elsif s.month %}{{ s.month | date: "%B" }}{% endif %}</span>{% if s.winner %}<span class="winner">Winner: <strong>{{ s.winner }}</strong></span>{% endif %}{% else %}<span class="when muted">Date and venue to be announced</span>{% endif %}</div></li>
     {% endfor %}
   </ol>
-  {% if series.matchplay_series %}<p class="sched-link"><a href="{{ series.matchplay_series }}" target="_blank" rel="noopener">Series page on Match Play</a></p>{% endif %}
 </section>
 
 <style>
@@ -144,8 +144,6 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 </section>
 
 <style>
-.sched-link{margin:-6px 0 -6px;font-size:15px}
-.sched-link a{color:var(--muted)}
 .share{display:flex;flex-wrap:wrap;gap:10px}
 #shareStatus{min-height:1.5em;font-size:15px;color:var(--yellow)}
 #shareBox{width:100%;min-height:120px;background:#111;color:var(--fg);border:1px solid var(--rule);border-radius:8px;padding:10px;font:14px/1.5 var(--sans)}
