@@ -2,8 +2,8 @@
 """Validate the data files before they ship.
 
 Names: first name plus an optional short last initial, never a full name.
-Allowed: "Alberto", "Matt Gra.", "Kaite M."
-Flagged: "Alberto Ruiz", "Chris Dooley NY"
+Allowed: "Sam", "Kit M.", "Lee Rob."
+Flagged: "Sam Porter", "Kit Moreno NY"
 Standings: stop cells look like 91, 91* or 91*+1, and Adj equals the sum of the +N credits.
 """
 import csv, datetime, glob, os, re, sys

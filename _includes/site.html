@@ -67,6 +67,8 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .sign .row .b{--s:var(--d);font-size:calc(var(--s)*.72)}
 .sign .arrow{width:calc(var(--d)*1.125);height:calc(var(--d)*1.125);margin:calc(var(--d)*-.0625) calc(var(--d)*-.159) calc(var(--d)*-.0625) calc(var(--d)*-.1125);flex:none}
 .sign .lede{font-size:20px;max-width:34em}
+.sign .cta{margin:0}
+.sign .cta .btn{text-decoration:none;font-size:15px;padding:8px 20px;min-height:40px}
 .sign .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:15px}
 .sign .meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:1px}
 @media (min-width:640px){
@@ -82,6 +84,8 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <div class="row" aria-hidden="true">{% for b in cfg.bullets %}<span class="b">{{ b }}</span>{% endfor %}<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 5 18 18M19 8.5V19H8.5"/></svg></div>
   </div>
   <p class="lede">{{ cfg.tagline }} {{ stops.size }} stops, best {{ series.best_count }} count, {{ series.finalists }} finalists. {{ cfg.closing }}</p>
+  {%- assign st_pb = "" -%}{%- unless page.url contains year -%}{%- assign st_pb = year | append: "/" -%}{%- endunless -%}
+  <p class="cta"><a class="btn pri" href="{{ st_pb }}standings/">Standings</a></p>
 </header>
 
 <style>
