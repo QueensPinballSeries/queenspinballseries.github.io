@@ -48,6 +48,7 @@ h1{font-size:40px}
 .lede{font-size:18px;color:var(--muted)}
 .venue{display:grid;gap:6px;padding:22px 0;border-top:2px solid var(--fg)}
 .venue h3{font-size:28px;line-height:1.1}
+.venue .hood{font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
 .venue .addr{color:var(--muted)}
 .venue .years{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
 .venue .closed{color:var(--muted);font-size:15px}
@@ -60,7 +61,7 @@ section>div>.venue:first-child{border-top:0;padding-top:6px}
 <main class="wrap" id="top">
 <p class="top"><a href="../">&larr; {{ cfg.title }}</a></p>
 <section>
-  <h1>Venues</h1>
+  <h1>{{ cfg.short }} Venues</h1>
 </section>
 {%- assign venues = site.data.venues | sort_natural: 'name' -%}
 {%- assign past_count = 0 -%}
