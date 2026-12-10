@@ -41,6 +41,9 @@ section>h2{font-size:26px;font-weight:700;padding-bottom:10px;border-bottom:3px 
 </style>
 <style>
 .top a{font-weight:700;font-size:16px}
+.totop{margin:32px 0 0}
+.totop a{font-weight:700;font-size:16px}
+@media (min-width:900px){.totop{display:none}}
 h1{font-size:40px}
 .lede{font-size:18px;color:var(--muted)}
 .venue{display:grid;gap:6px;padding:22px 0;border-top:2px solid var(--fg)}
@@ -54,7 +57,7 @@ section>div>.venue:first-child{border-top:0;padding-top:6px}
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap" id="top">
 <p class="top"><a href="../">&larr; {{ cfg.title }}</a></p>
 <section>
   <h1>Venues</h1>
@@ -92,6 +95,7 @@ section>div>.venue:first-child{border-top:0;padding-top:6px}
   </div>
 </section>
 {% endif %}
+<p class="totop"><a href="#top">Back to top &uarr;</a></p>
 </main>
 </body>
 </html>
