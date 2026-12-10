@@ -84,8 +84,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <div class="row" aria-hidden="true">{% for b in cfg.bullets %}<span class="b">{{ b }}</span>{% endfor %}<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 5 18 18M19 8.5V19H8.5"/></svg></div>
   </div>
   <p class="lede">{{ cfg.tagline }} {{ stops.size }} stops, best {{ series.best_count }} count, {{ series.finalists }} finalists. {{ cfg.closing }}</p>
-  {%- assign st_pb = "" -%}{%- unless page.url contains year -%}{%- assign st_pb = year | append: "/" -%}{%- endunless -%}
-  <p class="cta"><a class="btn pri" href="{{ st_pb }}standings/">Standings</a></p>
+  <p class="cta"><a class="btn pri" href="standings/">Standings</a></p>
 </header>
 
 <style>
@@ -168,7 +167,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 </section>
 
 <footer class="foot">
-  {% assign pb = "" %}{% unless page.url contains year %}{% assign pb = year | append: "/" %}{% endunless %}<nav aria-label="More pages"><a href="{{ pb }}standings/">Standings</a><span aria-hidden="true">&middot;</span><a href="{{ pb }}venues/">Venues</a>{% if series.matchplay_series %}<span aria-hidden="true">&middot;</span><a href="{{ series.matchplay_series }}" target="_blank" rel="noopener">Match Play</a>{% endif %}{% if cfg.show_about %}<span aria-hidden="true">&middot;</span><a href="{{ pb }}about/">About</a>{% endif %}{% if cfg.show_tip_jar %}<span aria-hidden="true">&middot;</span><button type="button" id="tipOpen">Tip jar</button>{% endif %}</nav>
+  {% assign pb = "" %}{% unless page.url contains year %}{% assign pb = year | append: "/" %}{% endunless %}<nav aria-label="More pages"><a href="standings/">Standings</a><span aria-hidden="true">&middot;</span><a href="{{ pb }}venues/">Venues</a>{% if series.matchplay_series %}<span aria-hidden="true">&middot;</span><a href="{{ series.matchplay_series }}" target="_blank" rel="noopener">Match Play</a>{% endif %}{% if cfg.show_about %}<span aria-hidden="true">&middot;</span><a href="{{ pb }}about/">About</a>{% endif %}{% if cfg.show_tip_jar %}<span aria-hidden="true">&middot;</span><button type="button" id="tipOpen">Tip jar</button>{% endif %}</nav>
   <p class="muted">{{ cfg.title }} {{ year }}</p>
 </footer>
 
