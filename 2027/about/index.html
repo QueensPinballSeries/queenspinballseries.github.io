@@ -7,10 +7,21 @@ year: "2027"
 {%- for pair in site.data -%}{%- assign yn = pair[0] | plus: 0 -%}{%- if yn > 2000 -%}{%- assign all_years = all_years | push: pair[0] -%}{%- endif -%}{%- endfor -%}
 {%- assign hosted = "" | split: "" -%}
 {%- assign players = "" | split: "" -%}
+{%- assign run_years = "" | split: "" -%}
 {%- for y in all_years -%}
-  {%- for s in site.data[y].stops -%}{%- if s.venue and s.venue != "" -%}{%- assign hosted = hosted | push: s.venue -%}{%- endif -%}{%- endfor -%}
-  {%- for r in site.data[y].standings -%}{%- assign players = players | push: r.name -%}{%- endfor -%}
+  {%- assign rows = site.data[y].standings -%}
+  {%- for s in site.data[y].stops -%}
+    {%- assign key = "s" | append: s.num -%}
+    {%- assign played = false -%}
+    {%- for r in rows -%}{%- assign v = r[key] -%}{%- if v and v != "" -%}{%- assign played = true -%}{%- endif -%}{%- endfor -%}
+    {%- if played -%}
+      {%- assign run_years = run_years | push: y -%}
+      {%- if s.venue and s.venue != "" -%}{%- assign hosted = hosted | push: s.venue -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for r in rows -%}{%- if r.name and r.name != "" -%}{%- assign players = players | push: r.name -%}{%- endif -%}{%- endfor -%}
 {%- endfor -%}
+{%- assign run_years = run_years | uniq -%}
 {%- assign hosted = hosted | uniq -%}
 {%- assign players = players | uniq -%}
 <!DOCTYPE html>
@@ -75,12 +86,14 @@ section>div>.venue:first-child{border-top:0;padding-top:6px}
   {%- capture who -%}{% if cfg.about.founder_link %}<a href="{{ cfg.about.founder_link }}" target="_blank" rel="noopener">{{ cfg.about.founder }}</a>{% else %}{{ cfg.about.founder }}{% endif %}{%- endcapture -%}
   {%- assign tok = '{founder}' -%}
   <p>{{ cfg.about.text | replace: tok, who }}</p>
+  {%- if run_years.size > 0 or players.size > 0 or hosted.size > 0 %}
   <h2 class="stats-h">{{ cfg.short }} so far</h2>
   <ul class="stats">
-    {%- if all_years.size > 0 %}<li><b>{{ all_years.size }}</b> {% if all_years.size == 1 %}year{% else %}years{% endif %} running</li>{% endif -%}
+    {%- if run_years.size > 0 %}<li><b>{{ run_years.size }}</b> {% if run_years.size == 1 %}year{% else %}years{% endif %} running</li>{% endif -%}
     {%- if players.size > 0 %}<li><b>{{ players.size }}</b> <a href="../standings/">{% if players.size == 1 %}player{% else %}players{% endif %}</a></li>{% endif -%}
     {%- if hosted.size > 0 %}<li><b>{{ hosted.size }}</b> <a href="../venues/">{% if hosted.size == 1 %}venue{% else %}venues{% endif %}</a></li>{% endif -%}
   </ul>
+  {%- endif %}
 </section>
 </main>
 </body>
