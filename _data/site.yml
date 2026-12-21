@@ -13,9 +13,8 @@ closing: Who’s the best in the borough?
 final_name: The Queens Pinball Invitational
 accent: "#fccc0a"
 
-# Tip jar and About page stay hidden until they are set to true
-show_tip_jar: false
-show_about: false
+# Tip jar stays hidden until this is set to true
+show_tip_jar: true
 
 # Venmo handle for the tip jar. A year's series.yml can override it
 venmo: harlan-aidalinda

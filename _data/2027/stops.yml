@@ -4,7 +4,7 @@
 - num: 1
   date: 2027-01-24
   venue: Gutter LIC
-  organizer:
+  organizer: Harlan A.
   event: https://www.ifpapinball.com/tournaments/view.php?t=124009
   winner:
 - num: 2
@@ -16,12 +16,4 @@
 - num: 5
   organizer:
 - num: 6
-  organizer:
-- num: 7
-  organizer:
-- num: 8
-  organizer:
-- num: 9
-  organizer:
-- num: 10
   organizer:

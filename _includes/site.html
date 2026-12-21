@@ -6,6 +6,14 @@
 {%- assign stops = site.data[year].stops -%}
 {%- assign words = "zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve" | split: "," -%}
 {%- assign count_word = words[stops.size] | capitalize -%}
+{%- if series.final_month -%}
+{%- assign final_month = series.final_month | append: "-01" | date: "%B" -%}
+{%- assign final_when = "in " | append: final_month -%}
+{%- assign final_kicker = final_month | append: " " | append: year -%}
+{%- else -%}
+{%- assign final_when = "at the end of the year" -%}
+{%- assign final_kicker = "End of " | append: year -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>{{ cfg.title }} {{ year }}</title>
-<meta name="description" content="{{ count_word }} pinball tournaments across {{ cfg.place }} in {{ year }}. Your best {{ series.best_count }} results count, and the Top {{ series.finalists }} play the finals at the end of the year.">
+<meta name="description" content="{% if series.more_stops %}Pinball{% else %}{{ count_word }} pinball{% endif %} tournaments across {{ cfg.place }} in {{ year }}. Your best {{ series.best_count }} results count, and the Top {{ series.finalists }} play the finals {{ final_when }}.">
 <meta property="og:title" content="{{ cfg.title }} {{ year }}">
-<meta property="og:description" content="{{ count_word }} pinball tournaments across {{ cfg.place }} in {{ year }}. Your best {{ series.best_count }} results count, and the Top {{ series.finalists }} play the finals at the end of the year.">
+<meta property="og:description" content="{% if series.more_stops %}Pinball{% else %}{{ count_word }} pinball{% endif %} tournaments across {{ cfg.place }} in {{ year }}. Your best {{ series.best_count }} results count, and the Top {{ series.finalists }} play the finals {{ final_when }}.">
 <meta property="og:type" content="website">
 <style>
 :root{--bg:#000;--fg:#fff;--muted:#a6a6a6;--rule:#3b3b3b;--yellow:{{ cfg.accent | default: '#fccc0a' }};--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:dark}
@@ -85,7 +93,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <h1>{{ cfg.name_lines[0] }}<br>{{ cfg.name_lines[1] }}</h1>
     <div class="row" aria-hidden="true">{% for b in cfg.bullets %}<span class="b">{{ b }}</span>{% endfor %}<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 5 18 18M19 8.5V19H8.5"/></svg></div>
   </div>
-  <p class="lede">{{ cfg.tagline }} {{ stops.size }} stops, best {{ series.best_count }} count, {{ series.finalists }} finalists. {{ cfg.closing }}</p>
+  <p class="lede">{{ cfg.tagline }} {% if series.more_stops %}Best{% else %}{{ stops.size }} stops, best{% endif %} {{ series.best_count }} count, {{ series.finalists }} finalists. {{ cfg.closing }}</p>
   <p class="cta"><a class="btn pri" href="standings/">Standings</a></p>
 </header>
 
@@ -101,7 +109,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <li><div><h3>Play any stop</h3><p>Each stop is its own IFPA-sanctioned tournament at a {{ cfg.place }} venue. Play as many as you like.</p></div></li>
     <li><div><h3>Earn series points</h3><p>Each finish earns points: {{ series.top_points }} for 1st, {{ series.top_points | minus: 1 }} for 2nd, {{ series.top_points | minus: 2 }} for 3rd, and so on.</p></div></li>
     <li><div><h3>Your best {{ series.best_count }} count</h3><p>Your series total is your best {{ series.best_count }} results.</p></div></li>
-    <li><div><h3>Top {{ series.finalists }} play the finals</h3><p>After the last stop, the Top {{ series.finalists }} in the standings are invited to {{ cfg.final_name }} at the end of the year.</p></div></li>
+    <li><div><h3>Top {{ series.finalists }} play the finals</h3><p>After the last stop, the Top {{ series.finalists }} in the standings are invited to {{ cfg.final_name }} {{ final_when }}.</p></div></li>
   </ol>
 </section>
 
@@ -118,16 +126,21 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .line .where a:hover{color:var(--fg)}
 .line .when{display:block;color:var(--muted);font-size:16px}
 .line .when.muted{font-size:17px}
-.line .winner{display:block;margin-top:6px;color:var(--fg);font-size:16px}
+.line li:not(.more){min-height:80px}
+.line .when:has(+ .winner){display:inline}
+.line .winner{color:var(--fg);font-size:16px}
+.line .winner::before{content:" · ";color:var(--muted)}
 .line .winner strong{font-weight:700}
+.line .more .b{background:var(--bg);color:var(--muted);border:2px dashed var(--muted)}
 </style>
 <section aria-labelledby="sched-h">
   <h2 id="sched-h">{{ year }} schedule</h2>
   <p class="muted">Dates and venues are added as each stop is confirmed.</p>
   <ol class="line">
     {% for s in stops %}
-    <li><span class="b{% if s.num > 9 %} two{% endif %}" aria-hidden="true">{{ s.num }}</span><div>{% if s.venue %}<span class="where">{% if s.event %}<a href="{{ s.event }}" target="_blank" rel="noopener">{{ s.venue }}</a>{% else %}{{ s.venue }}{% endif %}</span><span class="when">{% if s.date %}{{ s.date | date: "%a %b %-d" }}{% elsif s.month %}{{ s.month | date: "%B" }}{% endif %}</span>{% if s.winner %}<span class="winner">Winner: <strong>{{ s.winner }}</strong></span>{% endif %}{% else %}<span class="when muted">Date and venue to be announced</span>{% endif %}</div></li>
+    <li><span class="b{% if s.num > 9 %} two{% endif %}" aria-hidden="true">{{ s.num }}</span><div>{% if s.venue %}<span class="where">{% if s.event %}<a href="{{ s.event }}" target="_blank" rel="noopener">{{ s.venue }}</a>{% else %}{{ s.venue }}{% endif %}</span><span class="when">{% if s.date %}{{ s.date | date: "%a %b %-d" }}{% elsif s.month %}{{ s.month | append: "-01" | date: "%B" }}{% endif %}</span>{% if s.winner %}<span class="winner">Winner: <strong>{{ s.winner }}</strong></span>{% endif %}{% else %}<span class="when muted">Date and venue to be announced</span>{% endif %}</div></li>
     {% endfor %}
+    {% if series.more_stops %}<li class="more"><span class="b" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M7 1v12M1 7h12"/></svg></span><div><span class="when muted">Up to {{ words[series.more_stops] }} more stops may be added</span></div></li>{% endif %}
   </ol>
 </section>
 
@@ -140,7 +153,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .final a.btn{text-decoration:none}
 </style>
 <section class="final" aria-labelledby="final-h">
-  <p class="kicker">The finals · End of {{ year }}</p>
+  <p class="kicker">Finals · {{ final_kicker }}</p>
   <h2 id="final-h">{{ cfg.final_name }} {{ year }}</h2>
   <p>An IFPA-sanctioned, invitation-only event for the Top {{ series.finalists }} from the series standings. {% if series.final_date and series.final_venue %}{{ series.final_date | date: "%a %b %-d" }} at {{ series.final_venue }}.{% elsif series.final_date %}{{ series.final_date | date: "%a %b %-d" }}.{% else %}Date and venue to be announced.{% endif %}</p>
   {% if series.matchplay_finals or series.event %}
@@ -169,7 +182,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 </section>
 
 <footer class="foot">
-  {% assign pb = "" %}{% unless page.url contains year %}{% assign pb = year | append: "/" %}{% endunless %}<nav aria-label="More pages"><a href="standings/">Standings</a><span aria-hidden="true">&middot;</span><a href="{{ pb }}venues/">Venues</a>{% if series.matchplay_series %}<span aria-hidden="true">&middot;</span><a href="{{ series.matchplay_series }}" target="_blank" rel="noopener">Match Play</a>{% endif %}{% if cfg.show_about %}<span aria-hidden="true">&middot;</span><a href="{{ pb }}about/">About</a>{% endif %}{% if cfg.show_tip_jar %}<span aria-hidden="true">&middot;</span><button type="button" id="tipOpen">Tip jar</button>{% endif %}</nav>
+  {% assign pb = "" %}{% unless page.url contains year %}{% assign pb = year | append: "/" %}{% endunless %}<nav aria-label="More pages"><a href="standings/">Standings</a><span aria-hidden="true">&middot;</span><a href="{{ pb }}venues/">Venues</a>{% if series.matchplay_series %}<span aria-hidden="true">&middot;</span><a href="{{ series.matchplay_series }}" target="_blank" rel="noopener">Match Play</a>{% endif %}<span aria-hidden="true">&middot;</span><a href="{{ pb }}about/">About</a>{% if cfg.show_tip_jar %}<span aria-hidden="true">&middot;</span><button type="button" id="tipOpen">Tip jar</button>{% endif %}</nav>
   <p class="muted">{{ cfg.title }} {{ year }}</p>
 </footer>
 

@@ -1,5 +1,7 @@
-best_count: 4
+best_count: 3
 finalists: 16
+# Possible extra stops, shown under the schedule. Remove once decided
+more_stops: 2
 # Ties that include a top seed are highlighted
 top_seeds: 4
 top_points: 100
@@ -7,6 +9,8 @@ top_points: 100
 # Gets the Series organizer badge. Short name as in the standings
 creator: Harlan A.
 
+# Optional finals month as YYYY-MM. Leave blank to show "End of <year>"
+final_month:
 # Leave empty until confirmed. Date as YYYY-MM-DD
 final_date:
 final_venue:
