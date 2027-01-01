@@ -146,7 +146,7 @@ ol.stand{margin-top:-34px}
 {% endfor %}
 </ol>
 {% assign has_adj = false %}{% for row in rows %}{% for n in (1..stops.size) %}{% assign key = 's' | append: n %}{% if row[key] contains '+' %}{% assign has_adj = true %}{% endif %}{% endfor %}{% endfor %}
-{% if has_adj %}<p class="muted note">Adj: points added back for tied finishes in linear standings</p>{% endif %}
+{% if has_adj %}<p class="muted note">Adj: points added so tied players score the same</p>{% endif %}
 <p class="totop"><a href="#top">Back to top &uarr;</a></p>
 {% else %}
 {% assign first = stops | first %}
