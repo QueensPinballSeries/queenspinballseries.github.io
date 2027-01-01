@@ -24,6 +24,27 @@ year: "2027"
 {%- assign run_years = run_years | uniq -%}
 {%- assign hosted = hosted | uniq -%}
 {%- assign players = players | uniq -%}
+{%- comment -%} The series organizer is already named in the About text {%- endcomment -%}
+{%- assign creators = "" | split: "" -%}
+{%- for y in all_years -%}{%- assign c = site.data[y].series.creator -%}{%- if c and c != "" -%}{%- assign creators = creators | push: c -%}{%- endif -%}{%- endfor -%}
+{%- assign orgs = "" | split: "" -%}
+{%- assign years_sorted = all_years | sort -%}
+{%- for y in years_sorted -%}{%- for s in site.data[y].stops -%}{%- if s.organizer and s.organizer != "" -%}{%- unless creators contains s.organizer -%}{%- assign orgs = orgs | push: s.organizer -%}{%- endunless -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign orgs = orgs | uniq | sort_natural -%}
+{%- comment -%} Most years organized first, then by first name {%- endcomment -%}
+{%- assign ordered = "" | split: "" -%}
+{%- for i in (1..years_sorted.size) -%}
+  {%- assign want = years_sorted.size | plus: 1 | minus: i -%}
+  {%- for o in orgs -%}
+    {%- assign n = 0 -%}
+    {%- for y in years_sorted -%}
+      {%- assign ran = false -%}
+      {%- for s in site.data[y].stops -%}{%- if s.organizer == o -%}{%- assign ran = true -%}{%- endif -%}{%- endfor -%}
+      {%- if ran -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if n == want -%}{%- assign ordered = ordered | push: o -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,13 +96,21 @@ section>div>.venue:first-child{border-top:0;padding-top:6px}
 .stats b{color:var(--fg)}
 .stats a{color:var(--muted);font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .stats a:hover{color:var(--fg)}
+.thanks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:17px}
+.thanks li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.thanks .yr{border:1.5px solid var(--fg);color:var(--fg);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;line-height:15px}
+.thanks li>span:first-child{color:var(--yellow);font-weight:700}
+.about .stats-h{color:var(--fg);border:0;padding:0}
+.about .stats-h{font-size:21px;letter-spacing:0;text-transform:none}
+.about .stats{font-size:17px}
+.about .stats b{color:var(--yellow)}
 </style>
 </head>
 <body>
 <main class="wrap">
 <p class="top"><a href="../">&larr; {{ cfg.title }}</a></p>
 <section class="about">
-  <h1>About {{ cfg.title }}</h1>
+  <h1>About {{ cfg.title | replace_first: 'The ', 'the ' }}</h1>
   {%- capture who -%}{% if cfg.about.founder_link %}<a href="{{ cfg.about.founder_link }}" target="_blank" rel="noopener">{{ cfg.about.founder }}</a>{% else %}{{ cfg.about.founder }}{% endif %}{%- endcapture -%}
   {%- assign tok = '{founder}' -%}
   <p>{{ cfg.about.text | replace: tok, who }}</p>
@@ -91,6 +120,20 @@ section>div>.venue:first-child{border-top:0;padding-top:6px}
     {%- if run_years.size > 0 %}<li><b>{{ run_years.size }}</b> {% if run_years.size == 1 %}year{% else %}years{% endif %} running</li>{% endif -%}
     {%- if players.size > 0 %}<li><b>{{ players.size }}</b> <a href="../standings/">{% if players.size == 1 %}player{% else %}players{% endif %}</a></li>{% endif -%}
     {%- if hosted.size > 0 %}<li><b>{{ hosted.size }}</b> <a href="../venues/">{% if hosted.size == 1 %}venue{% else %}venues{% endif %}</a></li>{% endif -%}
+  </ul>
+  {%- endif %}
+  {%- if orgs.size > 0 %}
+  <h2 class="stats-h">Special thanks to stop organizers</h2>
+  <ul class="thanks">
+    {%- for o in ordered %}
+    <li><span>{{ o }}</span>
+      {%- for y in years_sorted -%}
+        {%- assign ran = false -%}
+        {%- for s in site.data[y].stops -%}{%- if s.organizer == o -%}{%- assign ran = true -%}{%- endif -%}{%- endfor -%}
+        {%- if ran %} <span class="yr">{{ y }}</span>{% endif -%}
+      {%- endfor -%}
+    </li>
+    {%- endfor %}
   </ul>
   {%- endif %}
 </section>

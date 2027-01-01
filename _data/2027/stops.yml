@@ -1,16 +1,28 @@
 # date: YYYY-MM-DD for a confirmed day, month: YYYY-MM when only the month is known
 # venue must match a name in _data/venues.yml
+# matchplay: Match Play page of the stop. Shows an MP link next to the date
 # organizer: short name as in the standings, such as Tommy O. Gets the Stop organizer badge
 - num: 1
   date: 2027-01-24
   venue: Gutter LIC
   organizer: Harlan A.
   event: https://www.ifpapinball.com/tournaments/view.php?t=124009
+  matchplay: https://app.matchplay.events/tournaments/285115
   winner:
 - num: 2
-  organizer:
+  date: 2027-02-21
+  venue: Milo's Yard
+  organizer: Jacque B.
+  event:
+  matchplay: https://app.matchplay.events/tournaments/292906
+  winner:
 - num: 3
-  organizer:
+  date: 2027-03-07
+  venue: SingleCut Beersmiths
+  organizer: Tommy O.
+  event:
+  matchplay:
+  winner:
 - num: 4
   organizer:
 - num: 5

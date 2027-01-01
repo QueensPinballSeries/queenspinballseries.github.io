@@ -125,6 +125,9 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .line .where a{color:var(--yellow);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .line .where a:hover{color:var(--fg)}
 .line .when{display:block;color:var(--muted);font-size:16px}
+.line .when a.mp{font-size:13px;margin-left:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.line .when a.mp::before{content:"\00b7";display:inline-block;margin:0 8px;text-decoration:none;font-size:16px}
+.line .when a.mp:hover{color:var(--fg)}
 .line .when.muted{font-size:17px}
 .line li:not(.more){min-height:80px}
 .line .when:has(+ .winner){display:inline}
@@ -138,7 +141,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
   <p class="muted">Dates and venues are added as each stop is confirmed.</p>
   <ol class="line">
     {% for s in stops %}
-    <li><span class="b{% if s.num > 9 %} two{% endif %}" aria-hidden="true">{{ s.num }}</span><div>{% if s.venue %}<span class="where">{% if s.event %}<a href="{{ s.event }}" target="_blank" rel="noopener">{{ s.venue }}</a>{% else %}{{ s.venue }}{% endif %}</span><span class="when">{% if s.date %}{{ s.date | date: "%a %b %-d" }}{% elsif s.month %}{{ s.month | append: "-01" | date: "%B" }}{% endif %}</span>{% if s.winner %}<span class="winner">Winner: <strong>{{ s.winner }}</strong></span>{% endif %}{% else %}<span class="when muted">Date and venue to be announced</span>{% endif %}</div></li>
+    <li><span class="b{% if s.num > 9 %} two{% endif %}" aria-hidden="true">{{ s.num }}</span><div>{% if s.venue %}<span class="where">{% if s.event %}<a href="{{ s.event }}" target="_blank" rel="noopener">{{ s.venue }}</a>{% else %}{{ s.venue }}{% endif %}</span><span class="when">{% if s.date %}{{ s.date | date: "%a %b %-d" }}{% elsif s.month %}{{ s.month | append: "-01" | date: "%B" }}{% endif %}{% if s.matchplay %}<a class="mp" href="{{ s.matchplay }}" target="_blank" rel="noopener" aria-label="Stop {{ s.num }} on Match Play">MP</a>{% endif %}</span>{% if s.winner %}<span class="winner">Winner: <strong>{{ s.winner }}</strong></span>{% endif %}{% else %}<span class="when muted">Date and venue to be announced</span>{% endif %}</div></li>
     {% endfor %}
     {% if series.more_stops %}<li class="more"><span class="b" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M7 1v12M1 7h12"/></svg></span><div><span class="when muted">Up to {{ words[series.more_stops] }} more stops may be added</span></div></li>{% endif %}
   </ol>
