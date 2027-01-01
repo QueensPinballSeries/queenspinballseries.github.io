@@ -124,7 +124,9 @@ for full in players:
             v, a = st[s]
             c = str(v)
             if s in best:
-                c += "*" + (f"+{a}" if a else "")
+                c += "*"
+            if a:  # shown on every tied stop; only counted stops add to the total
+                c += f"+{a}"
             cells.append(c)
         else:
             cells.append("")

@@ -62,6 +62,8 @@ h1{font-size:40px}
 .prog::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:2px;margin-top:-1px;background:var(--fg)}
 .prog li{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--fg);background:var(--bg);flex:none;font-weight:700;font-size:13px;line-height:1;color:var(--fg)}
 .prog li.on{background:var(--yellow);border-color:var(--yellow);color:#000}
+.prog li.more{border:2px dashed var(--muted);color:var(--muted)}
+.prog-more{margin-top:-6px;font-size:15px}
 .stand>.stand-head{border-bottom:0;display:grid;grid-template-columns:28px minmax(0,1fr) 28px 44px 14px;gap:10px;padding:10px 0 6px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .stand-head .f{text-align:center}
 .stand-head .p{text-align:right}
@@ -91,8 +93,8 @@ ol.stand{margin-top:-34px}
 .stand .tie-first{margin-top:14px}
 .stand .tie-last{margin-bottom:14px}
 .stand .tag{display:block;flex-basis:100%;margin-top:-2px;color:var(--yellow);font-weight:700;font-size:11px;line-height:14px;letter-spacing:.09em;text-transform:uppercase}
-.stand .cut{border:0;padding:14px 0 6px}
-.stand .cut span{display:block;color:#000;background:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+.stand .cut{display:flex;align-items:center;gap:12px;border:0;padding:16px 0 12px;color:var(--fg);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.stand .cut::before,.stand .cut::after{content:"";flex:1;border-top:2px solid var(--fg)}
 .champ{border:2px solid var(--yellow);border-radius:12px;padding:18px 20px;display:grid;gap:4px;margin-bottom:32px}
 .champ .kicker{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
 .champ .who{font-size:34px;font-weight:700;line-height:1.1}
@@ -121,7 +123,8 @@ ol.stand{margin-top:-34px}
   {% if series.winner %}<h2>Qualifying</h2>{% endif %}
   {% if done < stops.size %}
   <p class="muted">{{ done }} of {{ stops.size }} stops complete.</p>
-  <ol class="prog" aria-hidden="true">{% for n in (1..stops.size) %}<li{% if n <= done %} class="on"{% endif %}>{{ n }}</li>{% endfor %}</ol>
+  <ol class="prog" aria-hidden="true">{% for n in (1..stops.size) %}<li{% if n <= done %} class="on"{% endif %}>{{ n }}</li>{% endfor %}{% if series.more_stops %}<li class="more"><svg width="12" height="12" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M7 1v12M1 7h12"/></svg></li>{% endif %}</ol>
+  {% if series.more_stops %}{% assign words = "zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve" | split: "," %}<p class="muted prog-more">Up to {{ words[series.more_stops] }} more stops may be added</p>{% endif %}
   {% endif %}
   <p class="muted count">Player count: <b>{{ rows.size }}</b></p>{% endif %}
 </section>
@@ -142,7 +145,7 @@ ol.stand{margin-top:-34px}
 {% assign wins = 0 %}{% for n in (1..stops.size) %}{% assign key = 's' | append: n %}{% assign w = row[key] | split: '*' | first | plus: 0 %}{% if w == series.top_points %}{% assign wins = wins | plus: 1 %}{% endif %}{% endfor %}<li{% if tie != '' %} class="tie-{{ tie }}{% if first_row %} tie-first{% endif %}{% if last_row %} tie-last{% endif %}"{% endif %}><details><summary><span class="rk{% if r <= series.finalists %} in{% endif %}">{{ row.rank }}</span><span class="nm"><span class="n">{{ row.name }}</span>{% if series.creator and row.name == series.creator %}<span class="badge c">{{ cfg.creator_badge }}</span>{% elsif orgs contains row.name %}<span class="badge">{{ cfg.organizer_badge }}</span>{% endif %}{% if wins > 0 %}<span class="badge w">{{ wins }} stop win{% if wins > 1 %}s{% endif %}</span>{% endif %}{% if tie != '' and first_row %}<span class="tag">{% if tie_why == 'finals' %}Tied for Top {{ series.finalists }} spot{% else %}Tied for Top {{ series.top_seeds }} seeding{% endif %}</span>{% endif %}</span>{% if has_final and row.final and row.final != '' %}<span class="fin">{{ row.final }}</span>{% else %}<span></span>{% endif %}{% assign shown = row.total | plus: 0 %}{% if row.adj and row.adj != '' %}{% assign shown = shown | plus: row.adj %}{% endif %}<span class="pt">{{ shown }}</span></summary><div class="stops">{% for n in (1..stops.size) %}{% assign key = 's' | append: n %}{% assign v = row[key] %}{% assign parts = v | split: '+' %}{% assign sc = parts[0] | default: '' %}<span class="st{% if sc contains '*' %} on{% endif %}"><i>{{ n }}</i>{% if sc != '' %}{% assign base = sc | remove: '*' %}{% if parts[1] %}{{ base | plus: parts[1] }}{% else %}{{ base }}{% endif %}{% else %}–{% endif %}{% if parts[1] %}<b>Adj +{{ parts[1] }}</b>{% endif %}</span>{% endfor %}</div></details></li>
 {% endfor %}
 </ol>
-{% assign has_adj = false %}{% for row in rows %}{% if row.adj and row.adj != '' %}{% assign has_adj = true %}{% endif %}{% endfor %}
+{% assign has_adj = false %}{% for row in rows %}{% for n in (1..stops.size) %}{% assign key = 's' | append: n %}{% if row[key] contains '+' %}{% assign has_adj = true %}{% endif %}{% endfor %}{% endfor %}
 {% if has_adj %}<p class="muted note">Adj: points added back for tied finishes in linear standings</p>{% endif %}
 <p class="totop"><a href="#top">Back to top &uarr;</a></p>
 {% else %}
